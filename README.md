@@ -22,13 +22,13 @@
   
     The script generates the following image versions:
 
-    Size (px)	    Format      Notes
-    40×40	        JPEG	      Thumbnail
-    150×150	      JPEG	      Small preview
-    300×300	      JPEG	      Medium preview
-    600×400	      JPEG	      Standard image
-    1024×640	    JPEG	      Large image
-    960×1200	    PNG	        Ecommerce image
+    Size (px)	    Format        Notes
+    40×40	          JPEG	      Thumbnail
+    150×150	          JPEG	      Small preview
+    300×300	          JPEG	      Medium preview
+    600×400	          JPEG	      Standard image
+    1024×640	      JPEG	      Large image
+    960×1200	      PNG	      Ecommerce image
 
   📁 Directory Structure
   
@@ -65,7 +65,7 @@
     You can modify parameters directly in the script:
 
     Variable	      Description	                                 Default
-    jpg_quality	    JPEG output quality (0–100)	                 85
+    jpg_quality	      JPEG output quality (0–100)	                 85
     sizes	          List of output dimensions and formats	      (see code)
     input_folder	  Input directory path	                      "originales"
     output_folder	  Output base directory	                      "exportadas"
@@ -78,4 +78,5 @@
     - PNGs are lossless but optimized for size
 
 📄 License
-This project is open source and available under the MIT License.
+    
+    This project is open source and available under the MIT License.
