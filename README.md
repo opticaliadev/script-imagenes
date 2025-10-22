@@ -64,11 +64,11 @@
 
     You can modify parameters directly in the script:
 
-    Variable	      Description	                                 Default
-    jpg_quality	      JPEG output quality (0–100)	                 85
-    sizes	          List of output dimensions and formats	      (see code)
-    input_folder	  Input directory path	                      "originales"
-    output_folder	  Output base directory	                      "exportadas"
+    Variable	      Description	                                  Default
+    jpg_quality	      JPEG output quality (0–100)	                  90
+    sizes	          List of output dimensions and formats	          (see code)
+    input_folder	  Input directory path	                          "originales"
+    output_folder	  Output base directory	                          "exportadas"
 
 🖌️ Processing Details
 
