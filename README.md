@@ -11,6 +11,8 @@
       🗂️ Automatically organizes outputs by size in structured folders
 
   🧩 Requirements
+
+    💡 On some Windows systems, you may need to install Python from the **Microsoft Store** for it to work properly.  
   
     Python 3.x
     Pillow (PIL) library
@@ -31,6 +33,8 @@
     960×1200	      PNG	      Ecommerce image
 
   📁 Directory Structure
+
+    The script automatically checks for the 'exportadas' folder and creates it (including the size folders) if it doesn’t already exist.
   
         project/
         ├── originales/        # Place your input TIF/TIFF files here
