@@ -54,6 +54,8 @@
     Place your .tif or .tiff images in the originales/ folder.
     Run the script:
       python main.py
+        or
+      python3 main.py
     Processed images will appear in the exportadas/ folder, organized by size.
 
     💻 Option 2: Run as Executable (.exe)
