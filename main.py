@@ -1,0 +1,100 @@
+from PIL import Image, ImageOps
+import os
+import re
+
+# --- CONFIGURACIÓN ---
+input_folder = "originales"
+output_folder = "exportadas"
+
+# (ancho, alto, carpeta, formato)
+sizes = [
+    (40, 40, "40", "JPEG"),
+    (150, 150, "150", "JPEG"),
+    (300, 300, "300", "JPEG"),
+    (600, 400, "600", "JPEG"),
+    (1024, 640, "1024", "JPEG"),
+    (960, 1200, "1200", "PNG")  # PNG especial
+]
+
+jpg_quality = 90
+
+# --- CREAR CARPETAS ---
+folders = set([folder for _, _, folder, _ in sizes])
+for folder in folders:
+    os.makedirs(os.path.join(output_folder, folder), exist_ok=True)
+
+# --- LISTAS DE RESULTADOS ---
+exportadas_ok = []
+exportadas_error = []
+
+# --- LIMPIAR NUMEROS ---
+def limpiar_nombre(nombre):
+    """
+    Quita el 0 inicial si hay un guion bajo seguido de 0 y más dígitos.
+    Ejemplo: GNGA0001AZL_03 → GNGA0001AZL_3
+    """
+    return re.sub(r'_(0)(\d+)$', r'_\2', nombre)
+
+# --- PROCESAR IMÁGENES ---
+for filename in os.listdir(input_folder):
+    if filename.lower().endswith((".tif", ".tiff")):
+        input_path = os.path.join(input_folder, filename)
+        print(f"📷 Procesando: {filename}")
+
+        try:
+            with Image.open(input_path) as img:
+                img = img.convert("RGB")
+
+                # Detectar color de fondo (esquina superior izquierda)
+                background_color = img.getpixel((15, 15))
+
+                # Limpiar nombre del archivo
+                name_only = os.path.splitext(filename)[0]
+                name_only = limpiar_nombre(name_only)
+
+                for width, height, folder, fmt in sizes:
+                    # Redimensionar manteniendo proporciones
+                    resized = ImageOps.contain(img, (width, height), Image.LANCZOS)
+
+                    # Crear lienzo del tamaño exacto deseado con color de fondo detectado
+                    canvas_mode = "RGBA" if fmt == "PNG" else "RGB"
+                    canvas = Image.new(canvas_mode, (width, height), background_color)
+
+                    # Centrar imagen redimensionada
+                    x = (width - resized.width) // 2
+                    y = (height - resized.height) // 2
+                    canvas.paste(resized, (x, y))
+
+                    # Definir ruta de salida
+                    output_subfolder = os.path.join(output_folder, folder)
+                    ext = "jpg" if fmt == "JPEG" else "png"
+                    output_path = os.path.join(output_subfolder, f"{name_only}.{ext}")
+
+                    # Guardar con formato correspondiente
+                    if fmt == "JPEG":
+                        canvas.save(output_path, fmt, quality=jpg_quality, optimize=True)
+                    else:
+                        canvas.save(output_path, fmt, optimize=True)
+
+                    print(f"   ✅ Guardado: {output_path}")
+
+                exportadas_ok.append(filename)
+
+        except Exception as e:
+            print(f"   ❌ Error al procesar {filename}: {e}")
+            exportadas_error.append(f"{filename} - {e}")
+
+# --- GUARDAR REGISTROS ---
+ok_path = os.path.join(output_folder, "exportadas_ok.txt")
+error_path = os.path.join(output_folder, "exportadas_error.txt")
+
+with open(ok_path, "w", encoding="utf-8") as f:
+    f.write("\n".join(exportadas_ok) if exportadas_ok else "Ninguna imagen exportada correctamente.")
+
+with open(error_path, "w", encoding="utf-8") as f:
+    f.write("\n".join(exportadas_error) if exportadas_error else "Sin errores.")
+
+print("\n🚀 Proceso completado.")
+print(f"✅ Exportadas correctamente: {len(exportadas_ok)}")
+print(f"⚠️  Con errores: {len(exportadas_error)}")
+print(f"📄 Se generaron los archivos:\n   - {ok_path}\n   - {error_path}")
