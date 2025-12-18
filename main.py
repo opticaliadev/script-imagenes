@@ -30,10 +30,16 @@ exportadas_error = []
 # --- LIMPIAR NUMEROS ---
 def limpiar_nombre(nombre):
     """
-    Quita el 0 inicial si hay un guion bajo seguido de 0 y más dígitos.
+    - Quita el '_1' si el nombre termina en '_1'
+    - Quita el 0 inicial si hay un guion bajo seguido de 0 y más dígitos.
+    Ejemplo: GNGA0001AZL_1 → GNGA0001AZL
     Ejemplo: GNGA0001AZL_03 → GNGA0001AZL_3
     """
-    return re.sub(r'_(0)(\d+)$', r'_\2', nombre)
+    # Primero, quitar '_1' al final si existe
+    nombre = re.sub(r'_1$', '', nombre)
+    # Luego, quitar el 0 inicial de otros números
+    nombre = re.sub(r'_(0)(\d+)$', r'_\2', nombre)
+    return nombre
 
 # --- PROCESAR IMÁGENES ---
 for filename in os.listdir(input_folder):
