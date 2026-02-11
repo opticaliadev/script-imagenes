@@ -13,8 +13,8 @@ sizes = [
     (300, 300, "300", "JPEG"),
     (600, 640, "600", "JPEG"),      # Ratio 15:16
     (1024, 1093, "1024", "JPEG"),   # Ratio 15:16
-    (1200, 1280, "1200", "PNG")      # Ratio 15:16 (Gafas para Opticalia.com)
-    (1200, 1280, "1200", "JPEG")      # Ratio 15:16 (solo modelos para Opticalia.com)
+    (1200, 1280, "1200", "PNG"),      # Ratio 15:16 (Gafas para Opticalia.com)
+    (1200, 1280, "1200", "JPEG"),      # Ratio 15:16 (solo modelos para Opticalia.com)
 ]
 
 jpg_quality = 90
