@@ -9,6 +9,7 @@
       📏 Generates multiple resized versions per image
       ⚙️ Optimizes file sizes without noticeable quality loss
       🗂️ Automatically organizes outputs by size in structured folders
+      🏷️ Applies an "easy-click" label overlay to selected SKUs
 
   🧩 Requirements
 
@@ -28,9 +29,9 @@
     40×40	          JPEG	      Thumbnail
     150×150	          JPEG	      Small preview
     300×300	          JPEG	      Medium preview
-    600×400	          JPEG	      Standard image
-    1024×640	      JPEG	      Large image
-    960×1200	      PNG	      Ecommerce image
+    600×640	          JPEG	      Standard image (15:16)
+    1024×1093	      JPEG	      Large image (15:16)
+    1200×1280	      PNG	      Ecommerce image (15:16)
 
   📁 Directory Structure
 
@@ -38,13 +39,14 @@
   
         project/
         ├── originales/        # Place your input TIF/TIFF files here
+        ├── easy-click.png     # Easy-click label overlay image
         └── exportadas/        # Output folders (created automatically)
             ├── 40/            # 40x40 JPEGs
             ├── 150/           # 150x150 JPEGs
             ├── 300/           # 300x300 JPEGs
-            ├── 600/           # 600x400 JPEGs
-            ├── 1024/          # 1024x640 JPEGs
-            └── 1200/          # 960x1200 PNGs
+            ├── 600/           # 600x640 JPEGs
+            ├── 1024/          # 1024x1093 JPEGs
+            └── 1200/          # 1200x1280 PNGs
 
 ⚙️ Usage
 
@@ -70,11 +72,16 @@
 
     You can modify parameters directly in the script:
 
-    Variable	      Description	                                  Default
-    jpg_quality	      JPEG output quality (0–100)	                  90
-    sizes	          List of output dimensions and formats	          (see code)
-    input_folder	  Input directory path	                          "originales"
-    output_folder	  Output base directory	                          "exportadas"
+    Variable	          Description	                                      Default
+    jpg_quality	          JPEG output quality (0–100)	                      90
+    sizes	              List of output dimensions and formats	              (see code)
+    input_folder	      Input directory path	                              "originales"
+    output_folder	      Output base directory	                              "exportadas"
+    overlay_path	      Path to the easy-click label image	              "easy-click.png"
+    easy_click_names      List of TIFF filenames (without extension) that      []
+                          should receive the easy-click label overlay
+    base_overlay_size     Reference height used to scale the overlay           1024
+    base_overlay_y        Vertical offset of the overlay at base size          300
 
 🖌️ Processing Details
 
@@ -82,6 +89,22 @@
     - Maintains aspect ratio using the contain method
     - JPEGs are saved with optimized compression
     - PNGs are lossless but optimized for size
+    - Detects the background color from the source image (pixel at 15,15) and uses it to fill the canvas
+
+  🏷️ Easy-Click Label
+
+    The script can overlay an "easy-click" label on specific product images. To use this feature:
+
+    1. Place the `easy-click.png` overlay image in the project root.
+    2. Add the TIFF filename (without extension) to the `easy_click_names` list in `main.py`:
+
+       easy_click_names = [
+           "PHGA0025NEG",
+           "GNGA0001AZL",
+       ]
+
+    The overlay is automatically scaled proportionally for each output size and positioned
+    on the right side of the image. The scaling is calibrated against a base height of 1024px.
 
 📄 License
     
