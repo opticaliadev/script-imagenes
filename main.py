@@ -5,6 +5,7 @@ import re
 # --- CONFIGURACIÓN ---
 input_folder = "originales"
 output_folder = "exportadas"
+overlay_path = "easy-click.png"
 
 # (ancho, alto, carpeta, formato)
 sizes = [
@@ -14,10 +15,20 @@ sizes = [
     (600, 640, "600", "JPEG"),      # Ratio 15:16
     (1024, 1093, "1024", "JPEG"),   # Ratio 15:16
     (1200, 1280, "1200", "PNG"),      # Ratio 15:16 (Gafas para Opticalia.com)
-    (1200, 1280, "1200", "JPEG"),      # Ratio 15:16 (solo modelos para Opticalia.com)
+#     (1200, 1280, "1200", "JPEG"),      # Ratio 15:16 (solo modelos para Opticalia.com)
 ]
 
 jpg_quality = 90
+
+# Nombres de fotos easy-click (nombre del archivo TIFF sin extensión)
+easy_click_names = [
+#     "PHGA0025NEG",
+#     "GNGA0001AZL",
+]
+
+# Valores base de la etiqueta easy-click (calibrados para 1024px de alto)
+base_overlay_size = 1024
+base_overlay_y = 300
 
 # --- CREAR CARPETAS ---
 folders = set([folder for _, _, folder, _ in sizes])
@@ -41,6 +52,9 @@ def limpiar_nombre(nombre):
     # Luego, quitar el 0 inicial de otros números
     nombre = re.sub(r'_(0)(\d+)$', r'_\2', nombre)
     return nombre
+
+# --- CARGAR ETIQUETA EASY-CLICK ---
+overlay_original = Image.open(overlay_path).convert("RGBA") if easy_click_names else None
 
 # --- PROCESAR IMÁGENES ---
 for filename in os.listdir(input_folder):
@@ -71,6 +85,27 @@ for filename in os.listdir(input_folder):
                     x = (width - resized.width) // 2
                     y = (height - resized.height) // 2
                     canvas.paste(resized, (x, y))
+
+                    # Aplicar etiqueta easy-click si corresponde
+                    original_name = os.path.splitext(filename)[0]
+                    if original_name in easy_click_names:
+                        scale = height / base_overlay_size
+                        if height > base_overlay_size:
+                            overlay_y = base_overlay_y
+                            overlay = overlay_original.copy()
+                        else:
+                            overlay_y = round(base_overlay_y * scale)
+                            overlay = overlay_original.resize(
+                                (round(overlay_original.width * scale), round(overlay_original.height * scale)),
+                                Image.LANCZOS,
+                            )
+                        canvas_rgba = canvas.convert("RGBA")
+                        overlay_x = canvas_rgba.width - overlay.width - 20
+                        canvas_rgba.paste(overlay, (overlay_x, overlay_y), overlay)
+                        if fmt == "JPEG":
+                            canvas = canvas_rgba.convert("RGB")
+                        else:
+                            canvas = canvas_rgba
 
                     # Definir ruta de salida
                     output_subfolder = os.path.join(output_folder, folder)
