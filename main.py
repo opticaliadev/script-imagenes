@@ -22,8 +22,8 @@ jpg_quality = 90
 
 # Nombres de fotos easy-click (nombre del archivo TIFF sin extensión)
 easy_click_names = [
-#     "PHGA0025NEG",
-#     "GNGA0001AZL",
+    "PHGA0025NEG",
+    "GNGA0001AZL",
 ]
 
 # Valores base de la etiqueta easy-click (calibrados para 1024px de alto)
@@ -100,7 +100,8 @@ for filename in os.listdir(input_folder):
                                 Image.LANCZOS,
                             )
                         canvas_rgba = canvas.convert("RGBA")
-                        overlay_x = canvas_rgba.width - overlay.width - 20
+                        margin_right = round(20 * scale) if height < base_overlay_size else 20
+                        overlay_x = width - overlay.width - margin_right
                         canvas_rgba.paste(overlay, (overlay_x, overlay_y), overlay)
                         if fmt == "JPEG":
                             canvas = canvas_rgba.convert("RGB")
