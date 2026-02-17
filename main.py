@@ -21,10 +21,7 @@ sizes = [
 jpg_quality = 90
 
 # Nombres de fotos easy-click (nombre del archivo TIFF sin extensión)
-easy_click_names = [
-    "PHGA0025NEG",
-    "GNGA0001AZL",
-]
+easy_click_names = ["GNGA0010BEI", "GNGA0010CAR", "GNGA0010NEG", "GNGA0011BEI", "GNGA0011CAR", "GNGA0011NEG", "GNGA0012BEI", "GNGA0012CAR", "GNGA0012NEG", "GNGA0013CAR", "GNGA0013NEG", "GNGA0014CAR", "GNGA0014NEG", "GNGA0015CAR", "GNGA0015NEG", "TRS682910", "TRS682980", "TRS780310", "TRS780330", "TRS780510", "TRS780520", "TLGA0012CAR", "TLGA0012NEG", "TLGM0010CAR", "TLGM0010NEG", "TLGM0013NEG", "TLGM0013ORO", "TLGM0013PLT", "PHGA0023CAR", "PHGA0023NEG", "PHGA0023ROS", "PHGA0024CAR", "PHGA0024NEG", "PHGA0024ROS", "PHGA0025CAR", "PHGA0025NEG", "PHGA0026AZL", "PHGA0026CAR", "PHGA0026NEG", "PHGA0027AZL", "PHGA0027CAR", "PHGA0027NEG"]
 
 # Valores base de la etiqueta easy-click (calibrados para 1024px de alto)
 base_overlay_size = 1024
@@ -88,7 +85,8 @@ for filename in os.listdir(input_folder):
 
                     # Aplicar etiqueta easy-click si corresponde
                     original_name = os.path.splitext(filename)[0]
-                    if original_name in easy_click_names:
+                    base_name = re.sub(r'_\d+$', '', original_name)
+                    if base_name in easy_click_names:
                         scale = height / base_overlay_size
                         if height > base_overlay_size:
                             overlay_y = base_overlay_y
