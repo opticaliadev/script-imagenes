@@ -89,15 +89,11 @@ for filename in os.listdir(input_folder):
                     base_name = re.sub(r'_\d+$', '', original_name)
                     if base_name in easy_click_names:
                         scale = height / base_overlay_size
-                        if height > base_overlay_size:
-                            overlay_y = base_overlay_y
-                            overlay = overlay_original.copy()
-                        else:
-                            overlay_y = round(base_overlay_y * scale)
-                            overlay = overlay_original.resize(
-                                (round(overlay_original.width * scale), round(overlay_original.height * scale)),
-                                Image.LANCZOS,
-                            )
+                        overlay_y = round(base_overlay_y * scale)
+                        overlay = overlay_original.resize(
+                            (round(overlay_original.width * scale), round(overlay_original.height * scale)),
+                            Image.LANCZOS,
+                        )
                         canvas_rgba = canvas.convert("RGBA")
                         margin_right = round(base_margin_right * scale)
                         overlay_x = width - overlay.width - margin_right
