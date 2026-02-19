@@ -25,7 +25,8 @@ easy_click_names = ["GNGA0010BEI", "GNGA0010CAR", "GNGA0010NEG", "GNGA0011BEI", 
 
 # Valores base de la etiqueta easy-click (calibrados para 1024px de alto)
 base_overlay_size = 1024
-base_overlay_y = 300
+base_overlay_y = 200
+base_margin_right = 88   # → 110px en tamaño 1200 (scale=1.25), proporcional al resto
 
 # --- CREAR CARPETAS ---
 folders = set([folder for _, _, folder, _ in sizes])
@@ -98,7 +99,7 @@ for filename in os.listdir(input_folder):
                                 Image.LANCZOS,
                             )
                         canvas_rgba = canvas.convert("RGBA")
-                        margin_right = round(20 * scale) if height < base_overlay_size else 20
+                        margin_right = round(base_margin_right * scale)
                         overlay_x = width - overlay.width - margin_right
                         canvas_rgba.paste(overlay, (overlay_x, overlay_y), overlay)
                         if fmt == "JPEG":
