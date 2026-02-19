@@ -43,8 +43,17 @@ El factor de escala se calcula como: `scale = height / base_overlay_size`
 | 1200   | 1280   | 1.25  | **110px**    |
 
 ### Comportamiento del overlay
-- Si `height > base_overlay_size` (tamaños 1024 y 1200): el overlay mantiene su tamaño original, `overlay_y` no se escala (usa `base_overlay_y` = 200px).
-- Si `height <= base_overlay_size`: tanto el overlay como `overlay_y` y `margin_right` se escalan proporcionalmente.
+- El overlay, `overlay_y` y `margin_right` se escalan **siempre proporcionalmente** con `scale = height / base_overlay_size`, para todos los tamaños.
+
+### Tamaño resultante del overlay (easy-click.png original: 235×65px)
+| Tamaño | Altura | Scale | overlay (px)   | overlay_y |
+|--------|--------|-------|----------------|-----------|
+| 40     | 40     | 0.039 | ~9×3           | ~8px      |
+| 150    | 150    | 0.146 | ~34×10         | ~29px     |
+| 300    | 300    | 0.293 | ~69×19         | ~59px     |
+| 600    | 640    | 0.625 | ~147×41        | 125px     |
+| 1024   | 1093   | 1.067 | ~251×69        | ~213px    |
+| 1200   | 1280   | 1.25  | **294×81**     | 250px     |
 
 ## Limpieza de nombres de archivo
 - `_1` al final se elimina: `GNGA0001AZL_1` → `GNGA0001AZL`
